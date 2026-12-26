@@ -1,13 +1,174 @@
+ 
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Bangla Quiz Master</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#101b45,#304b91);
+  color: white;
+  min-height: 100vh;
+  padding: 20px;
+}
+.container {
+  max-width: 500px;
+  margin: 40px auto;
+  background: white;
+  color: #172554;
+  padding: 25px;
+  border-radius: 20px;
+  text-align: center;
+}
+h1 {
+  color: #3158c9;
+}
+button {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+  background: #3158c9;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+}
+button:hover {
+  background: #203d96;
+}
+.option {
+  background: #e8edff;
+  color: #172554;
+}
+.option:hover {
+  background: #cbd7ff;
+}
+#result {
+  font-size: 22px;
+  font-weight: bold;
+}
+</style>
 </head>
+
 <body>
-<h1>Bangla Quiz Master</h1>
-<p>বাংলায় জ্ঞান যাচাই করো!</p>
-<button onclick="alert('কুইজ শুরু হচ্ছে!')">কুইজ শুরু করো</button>
+
+<div class="container">
+  <h1>🎓 Bangla Quiz Master</h1>
+  <p>বাংলায় জ্ঞান যাচাই করো!</p>
+
+  <h3 id="question">কুইজ শুরু করতে নিচের বাটনে চাপ দাও</h3>
+
+  <div id="options"></div>
+
+  <p id="result"></p>
+
+  <button id="start" onclick="startQuiz()">কুইজ শুরু করো</button>
+  <button id="next" onclick="nextQuestion()" style="display:none">
+    পরবর্তী প্রশ্ন
+  </button>
+</div>
+
+<script>
+const questions = [
+  {
+    q: "বাংলাদেশের রাজধানী কোনটি?",
+    a: ["ঢাকা", "চট্টগ্রাম", "রাজশাহী", "খুলনা"],
+    correct: 0
+  },
+  {
+    q: "বাংলাদেশের জাতীয় ফুল কোনটি?",
+    a: ["গোলাপ", "শাপলা", "জবা", "বেলি"],
+    correct: 1
+  },
+  {
+    q: "বাংলাদেশের জাতীয় ফল কোনটি?",
+    a: ["আম", "কলা", "কাঁঠাল", "লিচু"],
+    correct: 2
+  },
+  {
+    q: "বাংলাদেশের স্বাধীনতা দিবস কবে?",
+    a: ["২১ ফেব্রুয়ারি", "২৬ মার্চ", "১৬ ডিসেম্বর", "১ মে"],
+    correct: 1
+  },
+  {
+    q: "বাংলাদেশের জাতীয় পাখি কোনটি?",
+    a: ["দোয়েল", "কাক", "ময়না", "টিয়া"],
+    correct: 0
+  }
+];
+
+let current = 0;
+let score = 0;
+let answered = false;
+
+function startQuiz() {
+  current = 0;
+  score = 0;
+  document.getElementById("start").style.display = "none";
+  showQuestion();
+}
+
+function showQuestion() {
+  answered = false;
+  document.getElementById("result").textContent = "";
+  document.getElementById("next").style.display = "none";
+
+  const q = questions[current];
+  document.getElementById("question").textContent =
+    "প্রশ্ন " + (current + 1) + ": " + q.q;
+
+  const area = document.getElementById("options");
+  area.innerHTML = "";
+
+  q.a.forEach((answer, index) => {
+    const btn = document.createElement("button");
+    btn.textContent = answer;
+    btn.className = "option";
+    btn.onclick = () => checkAnswer(index);
+    area.appendChild(btn);
+  });
+}
+
+function checkAnswer(index) {
+  if (answered) return;
+  answered = true;
+
+  if (index === questions[current].correct) {
+    score++;
+    document.getElementById("result").textContent = "সঠিক উত্তর! 🎉";
+  } else {
+    document.getElementById("result").textContent =
+      "ভুল উত্তর! সঠিক উত্তর: " +
+      questions[current].a[questions[current].correct];
+  }
+
+  document.getElementById("next").style.display = "block";
+}
+
+function nextQuestion() {
+  current++;
+
+  if (current < questions.length) {
+    showQuestion();
+  } else {
+    document.getElementById("question").textContent = "কুইজ শেষ!";
+    document.getElementById("options").innerHTML = "";
+    document.getElementById("result").textContent =
+      "তোমার স্কোর: " + score + " / " + questions.length;
+    document.getElementById("next").style.display = "none";
+    document.getElementById("start").textContent = "আবার খেলো";
+    document.getElementById("start").style.display = "block";
+  }
+}
+</script>
+
 </body>
 </html>
